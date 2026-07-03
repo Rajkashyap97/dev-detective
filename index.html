@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dev-Detective // GitHub Case File System</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow"><span>CASE FILE SYSTEM</span><span id="clock"></span></div>
+    <h1>DEV<span class="slash">/</span>DETECTIVE</h1>
+    <p class="subhead">Open a case on any GitHub identity. Pull 
+      their public record, trace their recent commits to the field, and — if you're running two suspects — put them head-to-head.</p>
+  </header>
+
+  <section class="controls">
+    <div class="field-row" id="fieldRow">
+      <div class="field">
+        <label for="userA">Suspect / Username</label>
+        <input type="text" id="userA" placeholder="e.g. octocat" autocomplete="off" />
+      </div>
+      <div class="field" id="userBField" hidden>
+        <label for="userB">Second Suspect</label>
+        <input type="text" id="userB" placeholder="e.g. torvalds" autocomplete="off" />
+      </div>
+      <button class="btn" id="searchBtn">Open Case</button>
+    </div>
+
+    <div class="mode-toggle">
+      <div class="switch" id="battleSwitch" role="switch" aria-checked="false" tabindex="0" aria-label="Toggle battle mode"></div>
+      <span>Battle mode — compare two profiles by total stars</span>
+    </div>
+
+    <div class="status-line" id="statusLine">
+      <span class="dot"></span>
+      <span id="statusText">Accessing GitHub records…</span>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="empty-note">No active case. Enter a username above and click "Open Case" to begin.</div>
+  </section>
+
+  <footer>DEV-DETECTIVE · POWERED BY THE GITHUB REST API · BUILT WITH FETCH + ASYNC/AWAIT</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
