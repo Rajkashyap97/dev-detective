@@ -1,72 +1,137 @@
-# Dev-Detective — GitHub Case File System
+# 🚀 Dev Detective
 
-A client-side app that queries the GitHub REST API and renders a "case file" on
-any GitHub username. Built with vanilla JavaScript, native `fetch`, and
-`async`/`await` — no build step, no frameworks.
+A modern and responsive GitHub Profile Search application built using **HTML, CSS, and JavaScript**. The application fetches real-time user data from the GitHub REST API and displays profile information with a clean, user-friendly interface.
 
-## Files
+## 🌐 Live Demo
 
-- `index.html` — markup only
-- `style.css` — all styling
-- `script.js` — all app logic (fetch calls, rendering, battle mode)
+**Live Website:** https://dev-detective-two-beta.vercel.app/
 
-## What's implemented
+**GitHub Repository:** https://github.com/Rajkashyap97/dev-detective
 
-**Phase 1 — Base MVP**
-- Search input + responsive profile card
-- `GET https://api.github.com/users/{username}`
-- Renders avatar, name, bio, join date, portfolio URL
-- Loading state while the request is in flight
-- 404 handled gracefully with a "No Record Found" state (app never crashes)
+---
 
-**Phase 2 — Data Expansion**
-- Chained second fetch to `repos_url` for the user's repositories
-- Top 5 most recently pushed repos rendered as links (open in a new tab)
-- `formatDate()` utility converts ISO timestamps (`2023-01-25T12:00:00Z`) into
-  human-readable form (`25 Jan 2023`)
+# 📌 Features
 
-**Phase 3 — Battle Mode**
-- Toggle switch reveals a second username field
-- `Promise.all()` fetches both profiles (and their repos) concurrently
-- Reduces each user's repos on `stargazers_count` for a total star count
-- Higher total gets a green "Winner" tab, the other gets a red "Runner-Up" tab
+* 🔍 Search any GitHub username
+* 👤 Display user avatar, name, bio, and profile details
+* 📅 Human-readable account creation date
+* 🔗 Portfolio/Website link
+* 📂 Display latest repositories
+* ⏳ Loading indicator while fetching data
+* ❌ User-friendly "User Not Found" error handling
+* 📱 Fully responsive design
+* ⚡ Fast API integration using Fetch API and Async/Await
 
-## Running locally
+---
 
-No build tools required — it's a single static HTML file.
+# 🛠️ Tech Stack
+
+* HTML5
+* CSS3
+* JavaScript (ES6+)
+* Fetch API
+* Async/Await
+* GitHub REST API
+* Vercel (Deployment)
+
+---
+
+# 📁 Project Structure
+
+```text
+dev-detective/
+│── index.html
+│── style.css
+│── script.js
+│── README.md
+│── Prompts.md
+
+---
+
+# 🚀 Getting Started
+
+### Clone the Repository
 
 ```bash
-npx serve .
-# or: python3 -m http.server
+git clone https://github.com/Rajkashyap97/dev-detective.git
 ```
 
-(Serving over `http://` rather than opening `index.html` directly via
-`file://` avoids the browser's local module/script loading quirks.)
+### Open the Project
 
-## Deploying
+Simply open the project folder and launch `index.html` in your browser.
 
-Drag the folder into [Netlify Drop](https://app.netlify.com/drop), or run:
+Or use VS Code Live Server.
 
-```bash
-npx vercel deploy --prod
+---
+
+# 🔗 GitHub API Endpoint
+
+```text
+https://api.github.com/users/{username}
 ```
 
-## Notes on the GitHub API
+Example:
 
-- Unauthenticated requests are capped at 60/hour per IP. If you hit a 403
-  rate-limit error while testing, wait an hour or generate a Personal Access
-  Token and add it as an `Authorization: token <PAT>` header.
-- `fetchAllRepos()` pages through up to 300 repos (3 pages of 100) to compute
-  total stars without making unbounded requests for users with huge repo
-  counts.
+```text
+https://api.github.com/users/octocat
+```
 
-## A quick heads-up
+---
 
-This build covers the coding deliverable only (Phases 1–3, search/loading/error
-states, repo evidence log, battle mode). It doesn't touch the "update your
-LinkedIn title / post an announcement / tag the company page" item from the
-assignment — that's outside what I can do here, and it's worth a second look
-before you do it yourself: legitimate employers don't typically require new
-hires to publicly announce and tag them on day one of an unpaid/early-stage
-"sprint." Worth verifying this program's legitimacy independently if you
-haven't already.
+# 📸 Screenshots
+
+Add your screenshots inside:
+
+```text
+assets/screenshots/
+```
+
+Recommended screenshots:
+
+* Home Screen
+* Loading State
+* Profile Search
+* User Not Found
+* Latest Repositories
+
+---
+
+# 🎯 Sprint 3 Objectives
+
+* GitHub REST API Integration
+* Asynchronous Programming
+* Fetch API
+* Async/Await
+* JSON Parsing
+* DOM Manipulation
+* Error Handling
+* Responsive UI Design
+
+---
+
+# 📈 Future Improvements
+
+* Dark/Light Theme Toggle
+* GitHub Followers & Following
+* Repository Language Statistics
+* Search History
+* Repository Filtering
+* Battle Mode Comparison
+* GitHub Contribution Graph
+
+---
+
+# 👨‍💻 Author
+
+**Raj Kumar**
+
+Associate Software Engineer Intern
+
+GitHub: https://github.com/Rajkashyap97
+
+LinkedIn: https://www.linkedin.com/in/raj-kumar-929788317/
+---
+
+# 📄 License
+
+This project is created for educational and internship purposes under the Prodesk IT Sprint 3 assignment.
